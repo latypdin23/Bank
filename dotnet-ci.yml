@@ -3,9 +3,9 @@ name: .NET CI/CD
 # Триггеры: когда запускать пайплайн
 on:
   push:
-    branches: [ "main" ] # Запуск при пуше в ветку main
+    branches: [ "master" ] # Запуск при пуше в ветку main
   pull_request:
-    branches: [ "main" ] # Запуск при создании Pull Request в main
+    branches: [ "master" ] # Запуск при создании Pull Request в main
 
 jobs:
   # Джоб 1: Сборка и тестирование (CI)
