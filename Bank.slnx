@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/.github/" />
+  <Folder Name="/.github/workflows/">
+    <File Path="dotnet-ci.yml" />
+  </Folder>
+  <Project Path="Bank/Bank.csproj" />
+  <Project Path="UnitTests/UnitTests.csproj" />
+</Solution>

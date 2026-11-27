@@ -1,0 +1,56 @@
+name: .NET CI/CD
+
+# Триггеры: когда запускать пайплайн
+on:
+  push:
+    branches: [ "main" ] # Запуск при пуше в ветку main
+  pull_request:
+    branches: [ "main" ] # Запуск при создании Pull Request в main
+
+jobs:
+  # Джоб 1: Сборка и тестирование (CI)
+  build-and-test:
+    runs-on: ubuntu-latest # Виртуальная машина, на которой будет выполняться код
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4 # Копируем код из репозитория на виртуалку
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 8.0.x # Укажите вашу версию .NET (например, 6.0.x или 8.0.x)
+
+    - name: Restore dependencies
+      run: dotnet restore # Восстанавливаем NuGet пакеты
+
+    - name: Build
+      run: dotnet build --no-restore --configuration Release # Собираем проект
+
+    - name: Test
+      run: dotnet test --no-build --configuration Release --verbosity normal # Запускаем тесты
+
+  # Джоб 2: Публикация (CD) - демонстрация артефакта
+  publish:
+    needs: build-and-test # Запустится только если тесты пройдены
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' # Выполнять только для ветки main
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 8.0.x
+
+    - name: Publish App
+      # Здесь указываем путь к консольному проекту
+      run: dotnet publish Bank/Bank.csproj -c Release -o ./publish 
+
+    - name: Upload Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: BankApp-Release
+        path: ./publish
